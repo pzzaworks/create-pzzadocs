@@ -1,0 +1,7 @@
+{
+  "title": "Getting Started",
+  "description": "How this site is put together and how to ship it.",
+  "icon": "Rocket",
+  "defaultOpen": true,
+  "pages": ["project-structure", "configuration", "deployment"]
+}

@@ -1,0 +1,62 @@
+---
+title: Deployment
+description: Build the site for production, check the search index and text outputs, and deploy it anywhere Next.js runs.
+---
+
+The site is a standard Next.js application, so it deploys anywhere Next.js does: Vercel, a Node.js server, a container, or any platform with a Next.js adapter.
+
+## Build and preview
+
+<Steps>
+  <Step>
+    ### Build
+
+    Compile the app and pre-render every page:
+
+```package-install
+npm run build
+```
+
+    `generateStaticParams` in `app/docs/[[...slug]]/page.tsx` returns every page from the content source, so all docs are rendered to static HTML at build time. A broken MDX file fails the build instead of failing in production.
+  </Step>
+
+  <Step>
+    ### Preview
+
+    Serve the production build locally:
+
+```package-install
+npm run start
+```
+
+    Open [http://localhost:3000/docs](http://localhost:3000/docs) and click through a few pages before you deploy.
+  </Step>
+
+  <Step>
+    ### Check the generated outputs
+
+    These routes are generated at build time too. Each should return content:
+
+| Route | Contents |
+| --- | --- |
+| `/api/search` | The JSON search index fetched by the search dialog. |
+| `/llms.txt` | An index of every page with its title, URL and description. |
+| `/llms-full.txt` | Every page as Markdown, in sidebar order. |
+| `/docs.mdx` | The introduction page as Markdown. Any page URL followed by `.mdx` works the same way. |
+
+  </Step>
+</Steps>
+
+## The content folder at runtime
+
+Pages are read from `content/docs` relative to the directory the server starts in. Static pages never touch it at runtime, but `next.config.ts` lists the folder in `outputFileTracingIncludes` so that standalone builds and serverless functions still ship it. If you move the content, update `contentDir` in `docs.config.ts` and that path together.
+
+<Callout type="info" title="Last updated dates">
+  Each page shows when it last changed. The date comes from the latest git commit that touched the file and falls back to the file's modification time, so commit your content and build from a full clone to get accurate dates.
+</Callout>
+
+## Before going live
+
+- Set `siteUrl` in `docs.config.ts` to the production address. See [Configuration](/docs/getting-started/configuration#absolute-urls).
+- Add `editUrl` so readers can open the source of a page.
+- Give every page a `description`. It is used for the meta description, the search index and `/llms.txt`.

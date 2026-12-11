@@ -1,0 +1,101 @@
+---
+title: Pages and Navigation
+description: Add a page, fill in its frontmatter, order the sidebar with meta.json and link between pages.
+---
+
+A page is one `.mdx` or `.md` file in `content/docs`. The sidebar, the search index, the previous and next links and the text outputs are all built from those files, so adding a file is all it takes to publish a page.
+
+## Add a page
+
+<Steps>
+  <Step>
+    ### Create the file
+
+    Add `content/docs/writing/style-guide.mdx`. Its URL becomes `/docs/writing/style-guide`.
+  </Step>
+
+  <Step>
+    ### Add frontmatter and content
+
+    Start the file with a YAML block. `title` is the only required field.
+
+```mdx title="content/docs/writing/style-guide.mdx"
+---
+title: Style Guide
+description: How we write and format these docs.
+---
+
+## Voice
+
+Write in the second person and keep sentences short.
+```
+  </Step>
+
+  <Step>
+    ### List it in the sidebar
+
+    The `writing` folder has a `meta.json` with an explicit `pages` list, so add the new file name to it:
+
+```json title="content/docs/writing/meta.json"
+{
+  "title": "Writing Docs",
+  "pages": ["pages", "components", "style-guide"]
+}
+```
+
+    In a folder without a `meta.json`, new pages appear on their own.
+  </Step>
+</Steps>
+
+## Frontmatter
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| `title` | string, required | The page heading, sidebar label, breadcrumb and search result title. |
+| `description` | string | Shown under the title and used for the meta description, search and `/llms.txt`. |
+| `icon` | string | A [Lucide](https://lucide.dev/icons) icon name shown next to the sidebar entry, for example `Rocket`. |
+| `order` | number | Sort key in folders without a `meta.json`, or for the pages a `"..."` entry expands to. |
+| `full` | boolean | Lets the article use the full width; the table of contents moves into a popover. |
+| `tag` | string | A free-form label attached to the page's search records. |
+
+Any other field is kept on `page.frontmatter`, so your own route code can read it.
+
+## Folders and meta.json
+
+Each folder becomes a group in the sidebar. A `meta.json` inside it sets the label, the icon and the order of its children:
+
+```json title="content/docs/getting-started/meta.json"
+{
+  "title": "Getting Started",
+  "icon": "Rocket",
+  "defaultOpen": true,
+  "pages": ["project-structure", "configuration", "deployment"]
+}
+```
+
+Entries in `pages` are file or folder names without the extension. A few special forms cover the rest:
+
+| Entry | Meaning |
+| --- | --- |
+| `"..."` | Every remaining page and folder, sorted by `order` and then by name. |
+| `"!draft"` | Hides `draft` from the `"..."` expansion without deleting it. |
+| `"---Reference---"` | A section label that does not link anywhere. |
+| `"[Changelog](/docs/changelog)"` | A link item. External URLs open in a new tab. |
+
+<Callout type="warn" title="Unlisted pages are hidden">
+  When a folder lists its `pages`, anything missing from the list is left out of the sidebar unless the list contains `"..."`. The page still exists at its URL, so a forgotten entry is easy to miss.
+</Callout>
+
+## Linking between pages
+
+Link with absolute paths that include `/docs`. Internal links use client-side navigation and are prefetched:
+
+```md
+Read the [deployment checklist](/docs/getting-started/deployment#before-going-live).
+```
+
+Every heading gets an anchor derived from its text, so `## Before going live` is reachable as `#before-going-live`. Hover a heading to copy its link.
+
+## Images
+
+Put images in a `public` folder at the project root and reference them from the site root, for example `![Architecture](/images/architecture.png)` for `public/images/architecture.png`. Clicking an image opens it in a zoomed view.

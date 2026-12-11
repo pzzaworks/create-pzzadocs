@@ -1,0 +1,196 @@
+---
+title: Components
+description: Callouts, steps, tabs, cards, file trees and code blocks you can use in any page without an import.
+---
+
+PzzaDocs makes its components available in every MDX file, so there is nothing to import. Each example below shows the rendered result followed by the MDX that produces it.
+
+## Callout
+
+Draw attention to a note, a warning, an error or a success message.
+
+<Callout type="info" title="Good to know">
+  The body of a callout accepts any Markdown, including `code` and [links](/docs).
+</Callout>
+
+<Callout type="warn" title="Careful">
+  Changing `baseUrl` also means renaming the `app/docs` folder.
+</Callout>
+
+```mdx
+<Callout type="info" title="Good to know">
+  The body of a callout accepts any Markdown, including `code` and [links](/docs).
+</Callout>
+
+<Callout type="warn" title="Careful">
+  Changing `baseUrl` also means renaming the `app/docs` folder.
+</Callout>
+```
+
+`type` is one of `info` (the default), `warn`, `error` or `success`. The `title` is optional.
+
+## Steps
+
+Number a procedure. Starting each step with a `###` heading also lists it in the table of contents.
+
+<Steps>
+  <Step>
+    ### Write the page
+
+    Create an `.mdx` file in `content/docs`.
+  </Step>
+  <Step>
+    ### Preview it
+
+    Open the page in the running dev server.
+  </Step>
+</Steps>
+
+```mdx
+<Steps>
+  <Step>
+    ### Write the page
+
+    Create an `.mdx` file in `content/docs`.
+  </Step>
+  <Step>
+    ### Preview it
+
+    Open the page in the running dev server.
+  </Step>
+</Steps>
+```
+
+## Tabs
+
+Show alternative versions of the same content. Every `Tab` needs a `value` that matches one of the `items`.
+
+<Tabs items={["macOS", "Windows", "Linux"]}>
+  <Tab value="macOS">
+    Open **Terminal** from Applications, Utilities.
+  </Tab>
+  <Tab value="Windows">
+    Open **Windows Terminal** from the Start menu.
+  </Tab>
+  <Tab value="Linux">
+    Press `Ctrl+Alt+T` in most desktop environments.
+  </Tab>
+</Tabs>
+
+```mdx
+<Tabs items={["macOS", "Windows", "Linux"]}>
+  <Tab value="macOS">
+    Open **Terminal** from Applications, Utilities.
+  </Tab>
+  <Tab value="Windows">
+    Open **Windows Terminal** from the Start menu.
+  </Tab>
+  <Tab value="Linux">
+    Press `Ctrl+Alt+T` in most desktop environments.
+  </Tab>
+</Tabs>
+```
+
+Add `persist="os"` to remember the reader's choice and switch every `Tabs` with the same key together.
+
+## Cards
+
+Link to related pages in a responsive grid.
+
+<Cards>
+  <Card title="Configuration" href="/docs/getting-started/configuration" description="Title, navigation and theme." />
+  <Card title="Deployment" href="/docs/getting-started/deployment" description="Build and ship the site." />
+</Cards>
+
+```mdx
+<Cards>
+  <Card title="Configuration" href="/docs/getting-started/configuration" description="Title, navigation and theme." />
+  <Card title="Deployment" href="/docs/getting-started/deployment" description="Build and ship the site." />
+</Cards>
+```
+
+## File tree
+
+Show a directory layout with `Files`, `Folder` and `File`. Folders can be opened and closed, and `defaultOpen` expands one on load.
+
+<Files>
+  <Folder name="content" defaultOpen>
+    <Folder name="docs" defaultOpen>
+      <File name="index.mdx" />
+      <File name="meta.json" />
+    </Folder>
+  </Folder>
+</Files>
+
+```mdx
+<Files>
+  <Folder name="content" defaultOpen>
+    <Folder name="docs" defaultOpen>
+      <File name="index.mdx" />
+      <File name="meta.json" />
+    </Folder>
+  </Folder>
+</Files>
+```
+
+## Code blocks
+
+Fenced code is highlighted at build time and gets a copy button. Add `title` to show a file name, and `lineNumbers` for a gutter:
+
+```ts title="lib/greet.ts" lineNumbers
+export function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+```
+
+````mdx
+```ts title="lib/greet.ts" lineNumbers
+export function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+```
+````
+
+Adjacent fences with a `tab` attribute merge into one tabbed block:
+
+```ts tab="TypeScript"
+const port: number = 3000;
+```
+
+```js tab="JavaScript"
+const port = 3000;
+```
+
+````mdx
+```ts tab="TypeScript"
+const port: number = 3000;
+```
+
+```js tab="JavaScript"
+const port = 3000;
+```
+````
+
+A `package-install` fence written with npm commands turns into npm, pnpm, yarn and bun tabs:
+
+```package-install
+npm install zod
+```
+
+````mdx
+```package-install
+npm install zod
+```
+````
+
+A comment such as `// [!code highlight]`, `// [!code ++]` or `// [!code --]` at the end of a line marks it as highlighted, added or removed. The comment itself is removed from the output, so the block below is written with one on each line:
+
+```ts
+const timeout = 1000; // [!code --]
+const timeout = 5000; // [!code ++]
+export default timeout; // [!code highlight]
+```
+
+## More components
+
+Accordions, type tables, Mermaid diagrams, math and more are covered in the [PzzaDocs component reference](https://docs.pzza.works/components/callout).

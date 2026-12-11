@@ -1,0 +1,98 @@
+---
+title: Project Structure
+description: Where every file lives, what it is responsible for, and how content paths turn into URLs.
+---
+
+Nothing in this project is hidden behind a build step. Every route is a file in `app/` that you own and can change, and every page is a file in `content/docs`.
+
+## File tree
+
+<Files>
+  <Folder name="app" defaultOpen>
+    <File name="layout.tsx" />
+    <File name="page.tsx" />
+    <Folder name="docs" defaultOpen>
+      <File name="layout.tsx" />
+      <Folder name="[[...slug]]">
+        <File name="page.tsx" />
+      </Folder>
+    </Folder>
+    <Folder name="api">
+      <Folder name="search">
+        <File name="route.ts" />
+      </Folder>
+    </Folder>
+    <Folder name="llms.txt">
+      <File name="route.ts" />
+    </Folder>
+    <Folder name="llms-full.txt">
+      <File name="route.ts" />
+    </Folder>
+    <Folder name="llms.mdx">
+      <Folder name="[[...slug]]">
+        <File name="route.ts" />
+      </Folder>
+    </Folder>
+  </Folder>
+  <Folder name="content" defaultOpen>
+    <Folder name="docs" defaultOpen>
+      <File name="meta.json" />
+      <File name="index.mdx" />
+      <Folder name="getting-started" />
+      <Folder name="writing" />
+    </Folder>
+  </Folder>
+  <Folder name="lib">
+    <File name="source.ts" />
+  </Folder>
+  <File name="docs.config.ts" />
+  <File name="next.config.ts" />
+  <File name="proxy.ts" />
+</Files>
+
+## Responsibilities
+
+| File | Role |
+| --- | --- |
+| `docs.config.ts` | The single configuration object, read by the content source, the root provider and the docs layout. |
+| `lib/source.ts` | Creates the content source that reads and compiles the MDX files. Server-only. |
+| `app/layout.tsx` | Loads the fonts, imports `pzzadocs/styles.css` and wraps the app in `RootProvider` for theming and search. |
+| `app/page.tsx` | Redirects `/` to `/docs`. Replace it with a landing page if you want one. |
+| `app/docs/layout.tsx` | Renders `DocsLayout`: the header, the sidebar and the mobile navigation. |
+| `app/docs/[[...slug]]/page.tsx` | Resolves a URL to a page, sets its metadata and renders it with `DocsPage`. |
+| `app/api/search/route.ts` | Serves the search index as JSON for the search dialog. |
+| `app/llms.txt`, `app/llms-full.txt` | Plain-text outputs of the whole site for assistants and crawlers. |
+| `app/llms.mdx/[[...slug]]/route.ts` | Serves one page as raw Markdown. |
+| `proxy.ts` | Rewrites `/docs/<page>.mdx` to the Markdown route, which powers the Copy Markdown button. |
+| `content/docs/**` | Your pages (`.mdx` or `.md`) and the `meta.json` files that order them. |
+
+## From file to URL
+
+URLs come from file paths relative to `content/docs`, with the `baseUrl` from `docs.config.ts` (`/docs`) in front:
+
+| File | URL |
+| --- | --- |
+| `content/docs/index.mdx` | `/docs` |
+| `content/docs/getting-started/configuration.mdx` | `/docs/getting-started/configuration` |
+| `content/docs/writing/pages.mdx` | `/docs/writing/pages` |
+| `content/docs/writing/index.mdx` | `/docs/writing` |
+
+A file named `index.mdx` stands for its folder. Folder names wrapped in parentheses, such as `(reference)`, group pages in the sidebar without adding a segment to the URL.
+
+## Serving the docs from another path
+
+The route folder and `baseUrl` must agree. To serve the docs from `/handbook` instead of `/docs`:
+
+<Steps>
+  <Step>
+    Rename `app/docs` to `app/handbook`.
+  </Step>
+  <Step>
+    Set `baseUrl: "/handbook"` in `docs.config.ts` and update the `href` values in `nav.links`.
+  </Step>
+  <Step>
+    Change `BASE_URL` in `proxy.ts` and the redirect in `app/page.tsx` to `/handbook`.
+  </Step>
+</Steps>
+
+The `content/docs` folder stays where it is: `contentDir` and `baseUrl` are independent.

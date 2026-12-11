@@ -1,0 +1,99 @@
+---
+title: Configuration
+description: Set the site title, header navigation, edit links, absolute URLs and theme in docs.config.ts.
+---
+
+`docs.config.ts` holds the whole site configuration. `defineConfig` type-checks the object and fills in defaults, so you only write the parts you want to change. The same object is passed to the content source, the root provider and the docs layout, so a change here applies everywhere.
+
+```ts title="docs.config.ts"
+import { defineConfig } from "pzzadocs";
+
+export default defineConfig({
+  title: "My Docs",
+  description: "Documentation built with PzzaDocs and Next.js.",
+  contentDir: "content/docs",
+  baseUrl: "/docs",
+  nav: {
+    links: [
+      { text: "Overview", href: "/docs" },
+      { text: "Writing", href: "/docs/writing/pages", activePrefix: "/docs/writing" },
+    ],
+  },
+  search: { enabled: true },
+});
+```
+
+## Title and description
+
+`title` is the wordmark in the header and the suffix of every browser tab title. `description` is the default meta description; each page can override it in its frontmatter.
+
+## Header navigation
+
+`nav.links` renders tabs in the header. A tab is highlighted while the current URL starts with its `href`, or with `activePrefix` when the tab points at a page inside a section. Links to other sites open in a new tab.
+
+`nav.github` adds a repository icon to the header, and `nav.cta` adds an outlined button at its right end:
+
+```ts title="docs.config.ts"
+nav: {
+  links: [{ text: "Overview", href: "/docs" }],
+  github: "https://github.com/example-org/example-docs",
+  cta: { text: "Get started", href: "/docs/getting-started/project-structure" },
+},
+```
+
+## Edit links
+
+`editUrl` receives each page and returns the address of its source file. When it is set, every page gets an "Open in GitHub" entry in its page actions menu, so readers can propose changes:
+
+```ts title="docs.config.ts"
+editUrl: (page) => `https://github.com/example-org/example-docs/edit/main/content/docs/${page.file}`,
+```
+
+`page.file` is the path relative to `content/docs`, for example `getting-started/configuration.mdx`.
+
+## Absolute URLs
+
+Set `siteUrl` to the public address of the deployed site. It makes the links in `/llms.txt` and `/llms-full.txt` absolute and gives the "Open in" assistant links a full URL to share:
+
+```ts title="docs.config.ts"
+siteUrl: "https://docs.example.com",
+```
+
+<Callout type="warn" title="Set it before you deploy">
+  Without `siteUrl` the text outputs use relative links, which assistants reading `/llms.txt` from another site cannot follow.
+</Callout>
+
+## Theme
+
+The `theme` section picks the default color scheme, a palette preset, the corner radius and the layout density:
+
+```ts title="docs.config.ts"
+theme: {
+  defaultTheme: "system",
+  preset: "ocean",
+  radius: 6,
+  density: "comfortable",
+},
+```
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `defaultTheme` | `"light"`, `"dark"`, `"system"` | `"system"` |
+| `preset` | `"mono"`, `"slate"`, `"warm"`, `"contrast"`, `"ocean"`, `"dusk"`, `"forest"`, `"ember"`, `"rose"` | `"mono"` |
+| `radius` | pixels as a number, or any CSS length | `4` |
+| `density` | `"compact"`, `"comfortable"` | `"comfortable"` |
+| `hotKey` | `true` or `false`, toggles light and dark with `D` | `true` |
+
+Individual colors can be overridden per scheme with `theme.colors.light` and `theme.colors.dark`.
+
+## Fonts
+
+Fonts are loaded in `app/layout.tsx` with `next/font/google` and handed to the stylesheet through the `--pd-font-sans` and `--pd-font-mono` CSS variables. To use another typeface, import it instead of `Geist` or `Geist_Mono` and keep the same `variable` names.
+
+## Search
+
+Search is on by default. `search.hotKey` changes the letter used with `⌘` or `Ctrl` to open the dialog, and `search.enabled: false` removes the dialog and the header trigger.
+
+## Reference
+
+Every option, including localization, the table of contents depth and math rendering, is documented in the [configuration reference](https://docs.pzza.works/api/config).
