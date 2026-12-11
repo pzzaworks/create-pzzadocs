@@ -24,5 +24,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Only `.mdx` URLs reach the proxy; every other request skips it.
-  matcher: ["/((?!_next/|api/|llms\\.mdx/).*\\.mdx)"],
+  matcher: ["/((?!_next/|llms\\.mdx/).*\\.mdx)"],
 };
