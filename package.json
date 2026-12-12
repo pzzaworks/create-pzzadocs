@@ -1,6 +1,6 @@
 {
   "name": "create-pzzadocs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create a Next.js docs site with PzzaDocs, the MDX documentation framework for Next.js",
   "author": "Berke (pzzaworks)",
   "license": "MIT",
