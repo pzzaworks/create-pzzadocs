@@ -137,7 +137,9 @@ The CLI copies the files in [`template/`](template) into the new folder, so chan
 
 ## Community
 
-Questions and ideas are welcome in [GitHub Discussions](https://github.com/pzzaworks/create-pzzadocs/discussions). Report bugs in [Issues](https://github.com/pzzaworks/create-pzzadocs/issues). Issues with the framework itself belong in [pzza-docs](https://github.com/pzzaworks/pzza-docs/issues).
+Questions and ideas are welcome in [GitHub Discussions](https://github.com/pzzaworks/create-pzzadocs/discussions). Report bugs in [Issues](https://github.com/pzzaworks/create-pzzadocs/issues). Issues with the framework itself belong in [pzza-docs](https://github.com/pzzaworks/pzza-docs/issues). Report security vulnerabilities privately through [GitHub's vulnerability reporting](https://github.com/pzzaworks/create-pzzadocs/security/advisories/new), never in public issues.
+
+Before opening a pull request, read the [contributing guide](https://github.com/pzzaworks/.github/blob/main/CONTRIBUTING.md).
 
 ## License
 
